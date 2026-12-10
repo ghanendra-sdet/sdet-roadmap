@@ -630,6 +630,24 @@ timeline
 - Automation candidates
 - Further investigation needed
 
+### Mini Charter: History Navigation vs. a First Visit
+
+A useful environment detail is whether the tester opened a URL from scratch or returned to it with
+Back. A browser can restore a previous document from its back/forward cache; reloading, going Back,
+and opening a URL in an independent browser profile are not interchangeable test steps.
+
+- Open the [Add/Remove Elements practice page](https://the-internet.herokuapp.com/add_remove_elements/)
+  and count the **Delete** buttons. Click **Add Element** once and record the new count.
+- Navigate to the practice site's home page, then use Back. Record whether the added button survives.
+- Open the same practice URL directly in a fresh local browser profile. If you need an independent
+  browser without changing your everyday profile, an optional example is the
+  [Cloudbrowser guest sandbox](https://cloudbrowser.tv/browser-sandbox). Use only this public demo,
+  do not sign in or enter personal data, and end the guest session when finished.
+- In your notes, separate the initial count, the count after clicking, the count after Back, and the
+  fresh-profile count. Record the browser/version and navigation sequence. For this demo the fresh
+  page starts with zero Delete buttons; the Back observation can vary with the browser and its cache
+  behavior. Compare a real product against its requirements before reporting a defect.
+
 ### Session Report Formats:
 
 | Format | Best For | Tools |
