@@ -67,15 +67,15 @@ fresh Linux CI runner.
 
 ```bash
 # Build once
-docker build -t paywize-tests .
+docker build -t app-tests .
 
 # Run anywhere, identically
-docker run --env-file .env paywize-tests
+docker run --env-file .env app-tests
 
 # Run against staging, mount results back to your host machine
 docker run --env ENV=staging \
   -v $(pwd)/playwright-report:/app/playwright-report \
-  paywize-tests
+  app-tests
 ```
 
 > [!TIP]
@@ -150,7 +150,7 @@ from Module 05, now diagnosed in 30 seconds instead of guessed at for an hour.
 
 Beyond Playwright's own reporters, a framework benefits from its own structured application-level
 log — useful for correlating "what did the test do" with "what did the app do," especially when
-debugging a shared CI environment. From the real framework, using
+debugging a shared CI environment. For example, with
 [Winston](https://github.com/winstonjs/winston):
 
 ```typescript

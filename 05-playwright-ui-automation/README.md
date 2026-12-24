@@ -93,9 +93,7 @@ responsibility" idea from clean code, applied to test automation.
 
 ## 🔍 Real Example: A Reusable Table Component
 
-Here's the actual `Table` component from the real framework
-([`playwright-starter-framework`](https://github.com/ghanendra-sdet/playwright-starter-framework))
-— notice it has zero idea what data it's displaying. It doesn't know about transactions or
+Here's a reusable `Table` component. Notice it has zero idea what data it's displaying. It doesn't know about transactions or
 beneficiaries or merchants. It only knows "how to interact with an HTML table":
 
 ```typescript
@@ -234,7 +232,7 @@ dropdowns as styled `<div>`s with `role="listbox"`, not native form elements.
 ## 🎲 Data-Driven UI Tests with Faker
 
 Hardcoded test data ("John Doe", "test@test.com") gets stale fast and doesn't stress unusual
-input. The real framework uses [Faker.js](https://fakerjs.dev/) to generate realistic,
+input. Use [Faker.js](https://fakerjs.dev/) to generate realistic,
 domain-specific data on every run:
 
 ```typescript

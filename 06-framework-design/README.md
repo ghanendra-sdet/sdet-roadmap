@@ -69,10 +69,7 @@ graph TB
     style E fill:#d4edda
 ```
 
-This isn't an academic distinction. It's the actual pattern used in the real production framework
-this module is built from
-([`playwright-starter-framework`](https://github.com/ghanendra-sdet/playwright-starter-framework))
-— POM for structure, Faker-driven data providers for realistic inputs, and API clients for setup
+This isn't an academic distinction. It's the pattern this module is built on: POM for structure, Faker-driven data providers for realistic inputs, and API clients for setup
 and teardown. You've already learned all three pieces. This module is about wiring them together
 properly.
 
@@ -182,12 +179,12 @@ import { test as base } from '@playwright/test';
 import LoginPage from '../pages/common/LoginPage';
 import CollectionTransactionPage from '../pages/collection/TransactionPage';
 
-type PaywizeFixtures = {
+type AppFixtures = {
   loginPage: LoginPage;
   collectionTransactionPage: CollectionTransactionPage;
 };
 
-export const test = base.extend<PaywizeFixtures>({
+export const test = base.extend<AppFixtures>({
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
   },
@@ -212,7 +209,7 @@ test('search transaction by ID', async ({ collectionTransactionPage }) => {
 });
 ```
 
-The real framework wires up **seventeen** page objects this exact way in one file
+A larger framework can wire up all its page objects this exact way in one file
 (`base.fixture.ts`) — every single test in the entire suite gets instant access to any page object
 it needs, with zero repeated construction code. That's the payoff of this layer: write the
 fixture once, use it in 200 tests for free.
@@ -261,7 +258,7 @@ inline object literals repeated across files).
 
 Generic assertions (`toBe`, `toContainText`) handle UI state. But real systems have **business
 rules that are themselves worth testing directly** — and this is where a framework proves it
-understands the domain, not just the UI. From the real framework:
+understands the domain, not just the UI. For example:
 
 ```typescript
 export class CustomAssertions {

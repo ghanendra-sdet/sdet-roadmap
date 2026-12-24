@@ -21,7 +21,7 @@
 - [Auto-Waiting: Why You'll Never Write `sleep()` Again](#-auto-waiting-why-youll-never-write-sleep-again)
 - [Assertions](#-assertions-web-first-not-hope-and-pray)
 - [Page Object Model, Introduced Properly](#-page-object-model-introduced-properly)
-- [Real Example: Reading the Framework](#-real-example-reading-the-actual-paywize-framework)
+- [Example: Reading a Framework](#-example-reading-a-framework)
 - [Debugging Without Crying](#-debugging-without-crying)
 - [Hands-On Exercise](#-hands-on-exercise)
 - [Common Beginner Mistakes](#-common-beginner-mistakes)
@@ -143,9 +143,7 @@ you got a **brittle test**, which is worse, because now nobody trusts your suite
 
 ### The real-world fallback pattern
 
-Here's something you won't find in most tutorials, straight from a production fintech framework
-([`playwright-starter-framework`](https://github.com/ghanendra-sdet/playwright-starter-framework))
-— locators chained with `.or()` as a fallback chain, because real apps don't always have clean
+Here's something you won't find in most tutorials: locators chained with `.or()` as a fallback chain, because real apps don't always have clean
 `data-testid` attributes on day one:
 
 ```typescript
@@ -189,7 +187,7 @@ await page.getByRole('button', { name: 'Submit' }).click();
 // Playwright already waited for it to be clickable. You're done. Move on.
 ```
 
-From the same real framework, here's `BasePage.click()` — notice there's no manual wait anywhere,
+Here's `BasePage.click()`. Notice there's no manual wait anywhere,
 because Playwright is doing it for you under the hood:
 
 ```typescript
@@ -311,12 +309,10 @@ We'll go much deeper on this — base classes, component composition, fixtures �
 
 ---
 
-## 🔍 Real Example: Reading the Actual Paywize Framework
+## 🔍 Example: Reading a Framework
 
-Let's connect this to a real, working automation framework instead of a toy demo. The following is
-straight from a production Playwright framework built for a fintech platform
-([`playwright-starter-framework`](https://github.com/ghanendra-sdet/playwright-starter-framework))
-— a `BasePage` class that every page object in the framework extends:
+Let's connect this to the way a larger Playwright framework is organised. It starts with a
+`BasePage` class that every page object extends (sample names throughout):
 
 ```typescript
 export class BasePage {
